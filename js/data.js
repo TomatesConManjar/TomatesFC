@@ -1055,6 +1055,23 @@ const partidosData = {
             { nombre: "Diego Manque", goles: 0, asistencias: 0 },
             { nombre: "Matías Bustamante", goles: 0, asistencias: 0 },
         ]
+    },
+    65: {
+        temporada: 2026,
+        fecha: "Martes 24 Noviembre",
+        rival: "Equipo Pablismo",
+        resultado: "12-8",
+        lugar: "Canchas Santa Laura",
+        tipo: "Amistoso",
+        hora: "16:00 hrs",
+        jugadores: [
+            { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
+            { nombre: "Leandro Zavala", goles: 1, asistencias: 1 },
+            { nombre: "Francisco Lizama", goles: 0, asistencias: 1 },
+            { nombre: "Benjamín Garcés", goles: 5, asistencias: 1 },
+            { nombre: "Cristóbal Santibáñez", goles: 3, asistencias: 3 },
+            { nombre: "Diego Manque", goles: 3, asistencias: 2 }
+        ]
     }
 };
 

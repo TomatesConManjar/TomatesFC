@@ -712,7 +712,7 @@ const partidosData = {
         temporada: 2026,
         fecha: "Domingo 12 Julio",
         rival: "Equipo Pablismo",
-        resultado: "3-8",
+        resultado: "2-8",
         lugar: "Canchas Santa Laura",
         tipo: "Amistoso",
         hora: "17:00 hrs",

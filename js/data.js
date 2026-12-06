@@ -1070,7 +1070,22 @@ const partidosData = {
             { nombre: "Francisco Lizama", goles: 0, asistencias: 1 },
             { nombre: "Benjamín Garcés", goles: 5, asistencias: 1 },
             { nombre: "Cristóbal Santibáñez", goles: 3, asistencias: 3 },
-            { nombre: "Diego Manque", goles: 3, asistencias: 2 }
+            { nombre: "Diego Manque", goles: 3, asistencias: 2 },
+        ]
+    },
+    66: {
+        temporada: 2026,
+        fecha: "Lunes 28 Noviembre",
+        rival: "Vaqueros",
+        resultado: "11-10",
+        lugar: "Canchas Santa Laura",
+        tipo: "Amistoso",
+        hora: "13:00 hrs",
+        jugadores: [
+            { nombre: "Francisco Lizama", goles: 0, asistencias: 0 },
+            { nombre: "Benjamín Garcés", goles: 2, asistencias: 3 },
+            { nombre: "Diego Manque", goles: 5, asistencias: 1 },
+            { nombre: "Sebastián Sandoval", goles: 4, asistencias: 2 }
         ]
     }
 };

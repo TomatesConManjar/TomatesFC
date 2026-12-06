@@ -859,7 +859,7 @@ const partidosData = {
             { nombre: "Benjamín Garcés", goles: 1, asistencias: 0 },
             { nombre: "Cristóbal Santibáñez", goles: 1, asistencias: 0 },
             { nombre: "Diego Manque", goles: 0, asistencias: 0 },
-            { nombre: "Sebastián Sandoval", goles: 0, asistencias: 2 }
+            { nombre: "Sebastián Sandoval", goles: 0, asistencias: 2 },
         ]
     },
     53: {

@@ -1075,7 +1075,7 @@ const partidosData = {
     },
     66: {
         temporada: 2026,
-        fecha: "Lunes 28 Noviembre",
+        fecha: "Lunes 30 Noviembre",
         rival: "Vaqueros",
         resultado: "11-10",
         lugar: "Canchas Santa Laura",

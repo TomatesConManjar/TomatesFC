@@ -696,7 +696,7 @@ const partidosData = {
         fecha: "Domingo 28 Junio",
         rival: "Equipo Pablismo",
         resultado: "12-8",
-        lugar: "Canchas UFRO",
+        lugar: "Canchas Santa Laura",
         tipo: "Amistoso",
         hora: "17:00 hrs",
         jugadores: [
@@ -712,7 +712,7 @@ const partidosData = {
         temporada: 2026,
         fecha: "Domingo 12 Julio",
         rival: "Equipo Pablismo",
-        resultado: "3-8",
+        resultado: "2-8",
         lugar: "Canchas Santa Laura",
         tipo: "Amistoso",
         hora: "17:00 hrs",
@@ -859,7 +859,7 @@ const partidosData = {
             { nombre: "Benjamín Garcés", goles: 1, asistencias: 0 },
             { nombre: "Cristóbal Santibáñez", goles: 1, asistencias: 0 },
             { nombre: "Diego Manque", goles: 0, asistencias: 0 },
-            { nombre: "Sebastián Sandoval", goles: 0, asistencias: 2 }
+            { nombre: "Sebastián Sandoval", goles: 0, asistencias: 2 },
         ]
     },
     53: {
@@ -979,7 +979,7 @@ const partidosData = {
     },
     60: {
         temporada: 2026,
-        fecha: "Jueves 15 Octubre",
+        fecha: "Domingo 25 Octubre",
         rival: "Equipo Pablismo",
         resultado: "14-13",
         lugar: "Canchas Santa Laura",
@@ -990,7 +990,102 @@ const partidosData = {
             { nombre: "Benjamín Garcés", goles: 3, asistencias: 2 },
             { nombre: "Cristóbal Santibáñez", goles: 2, asistencias: 1 },
             { nombre: "Diego Manque", goles: 4, asistencias: 1 },
-            { nombre: "Sebastián Sandoval", goles: 1, asistencias: 1 }
+            { nombre: "Sebastián Sandoval", goles: 1, asistencias: 1 },
+        ]
+    },
+    61: {
+        temporada: 2026,
+        fecha: "Miercoles 28 Octubre",
+        rival: "Medicina FC",
+        resultado: "16-2",
+        lugar: "Canchas Santa Laura",
+        tipo: "Amistoso",
+        hora: "13:00 hrs",
+        jugadores: [
+            { nombre: "Agustín Vilhelm", goles: 4, asistencias: 1 },
+            { nombre: "Leandro Zavala", goles: 2, asistencias: 3 },
+            { nombre: "Diego Manque", goles: 1, asistencias: 4 },
+            { nombre: "Sebastián Sandoval", goles: 1, asistencias: 7 },
+        ]
+    },
+    62: {
+        temporada: 2026,
+        fecha: "Jueves 29 Octubre",
+        rival: "Real Nutrid",
+        resultado: "11-11",
+        lugar: "Canchas Santa Laura",
+        tipo: "Amistoso",
+        hora: "15:00 hrs",
+        jugadores: [
+            { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
+            { nombre: "Leandro Zavala", goles: 0, asistencias: 0 },
+            { nombre: "Benjamín Garcés", goles: 2, asistencias: 1 },
+            { nombre: "Diego Manque", goles: 2, asistencias: 3 },
+            { nombre: "Sebastián Sandoval", goles: 3, asistencias: 1 },
+        ]
+    },
+    63: {
+        temporada: 2026,
+        fecha: "Jueves 5 Noviembre",
+        rival: "Pirula",
+        resultado: "5-7",
+        lugar: "Canchas UFRO",
+        tipo: "Amistoso",
+        hora: "16:00 hrs",
+        jugadores: [
+            { nombre: "Agustín Vilhelm", goles: 0, asistencias: 1 },
+            { nombre: "Leandro Zavala", goles: 0, asistencias: 0 },
+            { nombre: "Benjamín Garcés", goles: 2, asistencias: 1 },
+            { nombre: "Cristóbal Santibáñez", goles: 1, asistencias: 0 },
+            { nombre: "Diego Manque", goles: 0, asistencias: 1 },
+            { nombre: "Sebastián Sandoval", goles: 2, asistencias: 1 },
+        ]
+    },
+    64: {
+        temporada: 2026,
+        fecha: "Domingo 15 Noviembre",
+        rival: "Equipo Pablismo",
+        resultado: "4-4",
+        lugar: "Canchas Santa Laura",
+        tipo: "Amistoso",
+        hora: "17:00 hrs",
+        jugadores: [
+            { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
+            { nombre: "Cristóbal Santibáñez", goles: 3, asistencias: 0 },
+            { nombre: "Diego Manque", goles: 0, asistencias: 0 },
+            { nombre: "Matías Bustamante", goles: 0, asistencias: 0 },
+        ]
+    },
+    65: {
+        temporada: 2026,
+        fecha: "Martes 24 Noviembre",
+        rival: "Equipo Pablismo",
+        resultado: "12-8",
+        lugar: "Canchas Santa Laura",
+        tipo: "Amistoso",
+        hora: "16:00 hrs",
+        jugadores: [
+            { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
+            { nombre: "Leandro Zavala", goles: 1, asistencias: 1 },
+            { nombre: "Francisco Lizama", goles: 0, asistencias: 1 },
+            { nombre: "Benjamín Garcés", goles: 5, asistencias: 1 },
+            { nombre: "Cristóbal Santibáñez", goles: 3, asistencias: 3 },
+            { nombre: "Diego Manque", goles: 3, asistencias: 2 },
+        ]
+    },
+    66: {
+        temporada: 2026,
+        fecha: "Lunes 30 Noviembre",
+        rival: "Vaqueros",
+        resultado: "11-10",
+        lugar: "Canchas Santa Laura",
+        tipo: "Amistoso",
+        hora: "13:00 hrs",
+        jugadores: [
+            { nombre: "Francisco Lizama", goles: 0, asistencias: 0 },
+            { nombre: "Benjamín Garcés", goles: 2, asistencias: 3 },
+            { nombre: "Diego Manque", goles: 5, asistencias: 1 },
+            { nombre: "Sebastián Sandoval", goles: 4, asistencias: 2 }
         ]
     }
 };

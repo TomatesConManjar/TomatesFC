@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', function() {
     renderMatches('todos');
     updateTeamStats();
     renderRivales();
+    if (typeof window.initVotingBanner === 'function') window.initVotingBanner();
 
     // Poblar Banda de Stats del Hero con datos reales
     (function populateHeroStats() {

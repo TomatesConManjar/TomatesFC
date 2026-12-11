@@ -113,11 +113,7 @@ window.showRivalDetails = function(rivalName) {
         window.savedScrollPosition = window.scrollY;
     }
 
-    ['inicio', 'historia', 'equipo', 'partidos', 'stats-section', 'player-details-section', 'match-details-section'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.add('hidden');
-    });
-    document.getElementById('rivales').classList.remove('hidden');
+    window.cambiarSeccion('rivales', { pushState: false, scrollTop: false });
     document.getElementById('rivales-container').classList.add('hidden');
     if (rivalDetails) rivalDetails.classList.remove('hidden');
 
@@ -219,14 +215,7 @@ window.showRivalDetails = function(rivalName) {
 window.backToRivales = function() {
     const rivalDetails = document.getElementById('rival-details');
     if (rivalDetails) rivalDetails.classList.add('hidden');
-    ['stats-section', 'player-details-section', 'match-details-section'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.add('hidden');
-    });
-    ['inicio', 'historia', 'equipo', 'partidos', 'rivales'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.remove('hidden');
-    });
+    window.mostrarSecciones(['inicio', 'historia', 'equipo', 'partidos', 'rivales']);
     const rivalesContainer = document.getElementById('rivales-container');
     if (rivalesContainer) rivalesContainer.classList.remove('hidden');
     renderRivales();

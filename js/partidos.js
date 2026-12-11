@@ -208,16 +208,9 @@ window.showMatchDetails = function(partidoId) {
             window.savedScrollPosition = window.scrollY;
         }
 
-        ['inicio', 'historia', 'equipo', 'partidos', 'rivales', 'stats-section', 'player-details-section'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.classList.add('hidden');
-        });
-
         if (!matchDetailsSection) return;
-        matchDetailsSection.classList.remove('hidden');
+        window.cambiarSeccion('match-details-section', { pushState: false });
         window.history.pushState({ section: 'match-details', partidoId }, '', `#partido/${partidoId}`);
-
-        window.scrollTo({ top: 0, behavior: 'instant' });
 
         const partido = partidosData[partidoId];
         if (!partido) return;
@@ -289,15 +282,27 @@ window.showMatchDetails = function(partidoId) {
             </div>
         `;
 
+        if (typeof window.renderMatchVotingBar === 'function') {
+            window.renderMatchVotingBar(partidoId);
+        }
+
         const playersContainer = document.getElementById('match-players');
         if (!playersContainer) return;
         playersContainer.innerHTML = '';
         if (!partido.jugadores || partido.jugadores.length === 0) {
             playersContainer.innerHTML = '<p class="text-gray-500 dark:text-gray-400 text-center col-span-full italic py-4">No hay estadísticas de jugadores registradas para este partido.</p>';
         } else {
+            const ratingSummary = typeof window.getMatchRatingsSummary === 'function' ? window.getMatchRatingsSummary(partidoId) : null;
             partido.jugadores.forEach(jugador => {
+                const isMvp = ratingSummary && ratingSummary.mvpNames.includes(jugador.nombre);
+                const ratingBadgeHTML = typeof window.getMatchPlayerRatingBadgeHTML === 'function'
+                    ? window.getMatchPlayerRatingBadgeHTML(partidoId, jugador.nombre)
+                    : '';
+                const cardBorder = isMvp
+                    ? 'border-amber-400 dark:border-amber-500 ring-1 ring-amber-400/40'
+                    : 'border-red-100 dark:border-gray-700 hover:border-red-300 dark:hover:border-red-500';
                 playersContainer.innerHTML += `
-                    <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg border-2 border-red-100 dark:border-gray-700 hover:border-red-300 dark:hover:border-red-500 transition duration-300">
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg border-2 ${cardBorder} transition duration-300">
                         <h3 class="font-bold text-xl mb-3 text-red-800 dark:text-red-400">${jugador.nombre}</h3>
                         <div class="space-y-2">
                             <div class="flex justify-between items-center">
@@ -309,6 +314,7 @@ window.showMatchDetails = function(partidoId) {
                                 <span class="font-bold text-blue-600 dark:text-blue-400 text-lg">${jugador.asistencias}</span>
                             </div>
                         </div>
+                        ${ratingBadgeHTML}
                     </div>
                 `;
             });
@@ -320,13 +326,7 @@ window.showMatchDetails = function(partidoId) {
 
 // Vuelve a la lista de partidos desde el detalle
 window.backToMatches = function() {
-    document.getElementById('match-details-section').classList.add('hidden');
-    document.getElementById('stats-section').classList.add('hidden');
-    document.getElementById('player-details-section').classList.add('hidden');
-    ['inicio', 'historia', 'equipo', 'partidos', 'rivales'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.remove('hidden');
-    });
+    window.mostrarSecciones(['inicio', 'historia', 'equipo', 'partidos', 'rivales']);
     window.history.pushState({ section: 'partidos' }, '', '#partidos');
     renderMatches(filtroActual);
     

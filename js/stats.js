@@ -107,15 +107,9 @@ window.showStats = function() {
             window.savedScrollPosition = window.scrollY;
         }
 
-        ['inicio', 'historia', 'equipo', 'partidos', 'rivales', 'match-details-section', 'player-details-section'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.classList.add('hidden');
-        });
         if (statsSection) {
-            statsSection.classList.remove('hidden');
-            window.history.pushState({ section: 'stats-section' }, '', '#stats-section');
+            window.cambiarSeccion('stats-section');
             window.showPlayerStatsSubSection();
-            window.scrollTo({ top: 0, behavior: 'instant' });
         }
     } catch (error) {
         console.error('Error en showStats:', error);
@@ -161,14 +155,7 @@ window.showPlayerComparisonSubSection = function() {
 
 // Vuelve al listado completo desde la sección de estadísticas
 window.goBack = function() {
-    ['inicio', 'historia', 'equipo', 'partidos', 'rivales'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.remove('hidden');
-    });
-    ['stats-section', 'player-details-section', 'match-details-section'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.add('hidden');
-    });
+    window.mostrarSecciones(['inicio', 'historia', 'equipo', 'partidos', 'rivales']);
     window.history.pushState({ section: 'equipo' }, '', '#equipo');
     if (typeof window.restoreScrollOrSection === 'function') {
         window.restoreScrollOrSection('equipo');

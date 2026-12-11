@@ -2538,3 +2538,30 @@ html {
 .dark .historia-section {
     /* Ya es oscura por defecto */
 }
+
+/* ============================================================
+   SISTEMA DE VOTACIÓN POST-PARTIDO (Editorial Sports UI)
+   ============================================================ */
+.voting-promo-card,
+.voting-panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+.dark .voting-promo-card,
+.dark .voting-panel {
+    background: #141821;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.voting-modal-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+}
+
+.dark .voting-modal-card {
+    background: #141821;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}

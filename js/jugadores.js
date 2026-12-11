@@ -5,7 +5,7 @@
 // Pizarra Táctica        → tactica.js
 // ============================================================
 
-let temporadaJugador = 2025;
+let temporadaJugador = 2026;
 
 // Muestra el perfil detallado de un jugador
 window.showPlayerDetails = function(playerId) {
@@ -17,13 +17,8 @@ window.showPlayerDetails = function(playerId) {
         window.savedScrollPosition = window.scrollY;
     }
 
-    ['inicio', 'historia', 'equipo', 'partidos', 'rivales', 'stats-section', 'match-details-section'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.add('hidden');
-    });
-
     if (!detalles) return;
-    detalles.classList.remove('hidden');
+    window.cambiarSeccion('player-details-section', { pushState: false, scrollTop: false });
     window.history.pushState({ section: 'player-details', playerId }, '', `#jugador/${playerId}`);
 
     // Estado y estilo del jugador
@@ -210,11 +205,7 @@ window.showPlayerDetails = function(playerId) {
 
 // Vuelve al equipo desde el perfil de un jugador
 window.backToTeam = function() {
-    document.getElementById('player-details-section').classList.add('hidden');
-    ['inicio', 'historia', 'equipo', 'partidos', 'rivales'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.remove('hidden');
-    });
+    window.mostrarSecciones(['inicio', 'historia', 'equipo', 'partidos', 'rivales']);
     window.history.pushState({ section: 'equipo' }, '', '#equipo');
     if (typeof window.restoreScrollOrSection === 'function') {
         window.restoreScrollOrSection('equipo');

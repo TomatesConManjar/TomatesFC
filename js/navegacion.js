@@ -1,8 +1,49 @@
-// ============================================================
-// NAVEGACION - Menú móvil, navbar, dark mode, historial
+﻿// ============================================================
+// NAVEGACION - Menu movil, navbar, dark mode, historial
 // ============================================================
 
-// Sincroniza el color de fondo del menú móvil según el modo actual
+// --- CONTROL CENTRALIZADO DE SECCIONES ----------------------
+// Array unico que define TODAS las secciones de la SPA.
+// Cualquier cambio en la estructura se hace solo aqui.
+const ALL_SECTIONS = [
+    'inicio', 'historia', 'equipo', 'partidos', 'rivales',
+    'stats-section', 'player-details-section', 'match-details-section'
+];
+
+/**
+ * Oculta TODAS las secciones y muestra unicamente la indicada.
+ * @param {string}  sectionId          - ID del elemento a mostrar.
+ * @param {object}  [opts]
+ * @param {boolean} [opts.pushState=true]  - Empujar estado al historial.
+ * @param {boolean} [opts.scrollTop=true]  - Ir al top de la pagina.
+ * @param {string}  [opts.hash]            - Hash personalizado (ej: '#jugador/foo').
+ */
+window.cambiarSeccion = function(sectionId, opts) {
+    opts = opts || {};
+    var pushState = opts.pushState !== false;
+    var scrollTop = opts.scrollTop !== false;
+    var hash = opts.hash;
+    ALL_SECTIONS.forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', id !== sectionId);
+    });
+    if (pushState) {
+        window.history.pushState({ section: sectionId }, '', hash || ('#' + sectionId));
+    }
+    if (scrollTop) window.scrollTo({ top: 0, behavior: 'instant' });
+};
+
+/**
+ * Hace visibles multiples secciones y oculta el resto.
+ * Util para la vista principal (inicio + historia + equipo + ...).
+ * @param {string[]} visibleIds - IDs de las secciones a mostrar.
+ */
+window.mostrarSecciones = function(visibleIds) {
+    ALL_SECTIONS.forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', !visibleIds.includes(id));
+    });
+};
 function syncMobileMenuColor() {
     const mobileMenu = document.getElementById('mobile-menu');
     if (!mobileMenu) return;
@@ -161,17 +202,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
 
-            // Para secciones principales: asegurarse de que estén visibles
-            ['inicio', 'historia', 'equipo', 'partidos', 'rivales'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.classList.remove('hidden');
-            });
-
-            // Ocultar vistas de detalles y sub-secciones
-            ['stats-section', 'player-details-section', 'match-details-section'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.classList.add('hidden');
-            });
+            // Mostrar secciones principales, ocultar vistas de detalle
+            window.mostrarSecciones(['inicio', 'historia', 'equipo', 'partidos', 'rivales']);
             const rd = document.getElementById('rival-details');
             if (rd) rd.classList.add('hidden');
             const rc = document.getElementById('rivales-container');
@@ -235,14 +267,7 @@ window.addEventListener('popstate', function(event) {
         } else if (s.section === 'rivales') {
             backToRivales();
         } else if (['inicio', 'historia'].includes(s.section)) {
-            ['inicio', 'historia', 'equipo', 'partidos', 'rivales'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.classList.remove('hidden');
-            });
-            ['stats-section', 'player-details-section', 'match-details-section'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.classList.add('hidden');
-            });
+            window.mostrarSecciones(['inicio', 'historia', 'equipo', 'partidos', 'rivales']);
             const rd = document.getElementById('rival-details');
             if (rd) rd.classList.add('hidden');
             const rc = document.getElementById('rivales-container');
@@ -265,14 +290,7 @@ window.addEventListener('popstate', function(event) {
             if (typeof showStats === 'function') showStats();
             return;
         }
-        ['inicio', 'historia', 'equipo', 'partidos', 'rivales'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.classList.remove('hidden');
-        });
-        ['stats-section', 'player-details-section', 'match-details-section'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.classList.add('hidden');
-        });
+        window.mostrarSecciones(['inicio', 'historia', 'equipo', 'partidos', 'rivales']);
         const rd = document.getElementById('rival-details');
         if (rd) rd.classList.add('hidden');
         const rc = document.getElementById('rivales-container');
@@ -281,3 +299,7 @@ window.addEventListener('popstate', function(event) {
 });
 
 document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+
+
+

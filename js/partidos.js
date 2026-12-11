@@ -302,7 +302,7 @@ window.showMatchDetails = function(partidoId) {
                     ? 'border-amber-400 dark:border-amber-500 ring-1 ring-amber-400/40'
                     : 'border-red-100 dark:border-gray-700 hover:border-red-300 dark:hover:border-red-500';
                 playersContainer.innerHTML += `
-                    <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg border-2 ${cardBorder} transition duration-300">
+                    <div data-match-player-card="${jugador.nombre}" class="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg border-2 ${cardBorder} transition duration-300">
                         <h3 class="font-bold text-xl mb-3 text-red-800 dark:text-red-400">${jugador.nombre}</h3>
                         <div class="space-y-2">
                             <div class="flex justify-between items-center">
@@ -314,7 +314,9 @@ window.showMatchDetails = function(partidoId) {
                                 <span class="font-bold text-blue-600 dark:text-blue-400 text-lg">${jugador.asistencias}</span>
                             </div>
                         </div>
-                        ${ratingBadgeHTML}
+                        <div class="match-player-rating-slot" data-rating-player="${jugador.nombre}">
+                            ${ratingBadgeHTML}
+                        </div>
                     </div>
                 `;
             });

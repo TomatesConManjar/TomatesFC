@@ -2542,26 +2542,74 @@ html {
 /* ============================================================
    SISTEMA DE VOTACIÓN POST-PARTIDO (Editorial Sports UI)
    ============================================================ */
-.voting-promo-card,
 .voting-panel {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    border: 1.5px solid #cbd5e1;
+    border-left: 5px solid #991b1b;
+    color: #0f172a;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
 }
 
-.dark .voting-promo-card,
 .dark .voting-panel {
     background: #141821;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 5px solid #dc2626;
+    color: #f8fafc;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
 }
 
 .voting-modal-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1.5px solid #cbd5e1;
+    color: #0f172a;
 }
 
 .dark .voting-modal-card {
     background: #141821;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+}
+
+.voting-modal-header {
+    background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+    color: #ffffff;
+}
+
+.voting-panel h4,
+.voting-modal-card h3 {
+    font-family: 'Outfit', sans-serif;
+}
+
+.voting-score-btn {
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1.5px solid #94a3b8;
+    transition: all 0.15s ease;
+}
+
+.voting-score-btn:hover {
+    background: #fee2e2;
+    border-color: #991b1b;
+    color: #7f1d1d;
+}
+
+.dark .voting-score-btn {
+    background: #1e293b;
+    color: #f1f5f9;
+    border: 1.5px solid #475569;
+}
+
+.dark .voting-score-btn:hover {
+    background: rgba(185, 28, 28, 0.3);
+    border-color: #ef4444;
+    color: #ffffff;
+}
+
+.voting-score-btn.is-selected,
+.dark .voting-score-btn.is-selected {
+    background: #991b1b !important;
+    color: #ffffff !important;
+    border-color: #7f1d1d !important;
+    transform: scale(1.06);
+    box-shadow: 0 4px 12px rgba(153, 27, 27, 0.35);
 }

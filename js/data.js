@@ -1085,7 +1085,25 @@ const partidosData = {
             { nombre: "Francisco Lizama", goles: 0, asistencias: 0 },
             { nombre: "Benjamín Garcés", goles: 2, asistencias: 3 },
             { nombre: "Diego Manque", goles: 5, asistencias: 1 },
-            { nombre: "Sebastián Sandoval", goles: 4, asistencias: 2 }
+            { nombre: "Sebastián Sandoval", goles: 4, asistencias: 2 },
+        ]
+    },
+    67: {
+        temporada: 2026,
+        fecha: "Jueves 24 Diciembre",
+        rival: "Vaqueros",
+        resultado: "15-11",
+        lugar: "Canchas Santa Laura",
+        tipo: "Amistoso",
+        hora: "13:00 hrs",
+        jugadores: [
+            { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
+            { nombre: "Leandro Zavala", goles: 0, asistencias: 2 },
+            { nombre: "Benjamín Garcés", goles: 3, asistencias: 3 },
+            { nombre: "Cristóbal Santibáñez", goles: 3, asistencias: 2 },
+            { nombre: "Diego Manque", goles: 2, asistencias: 3 },
+            { nombre: "Sebastián Sandoval", goles: 4, asistencias: 1 },
+            { nombre: "Matías Bustamante", goles: 3, asistencias: 2 }
         ]
     }
 };

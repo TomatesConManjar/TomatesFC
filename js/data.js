@@ -1103,7 +1103,7 @@ const partidosData = {
             { nombre: "Cristóbal Santibáñez", goles: 3, asistencias: 2 },
             { nombre: "Diego Manque", goles: 2, asistencias: 3 },
             { nombre: "Sebastián Sandoval", goles: 4, asistencias: 1 },
-            { nombre: "Matías Bustamante", goles: 3, asistencias: 2 },
+            { nombre: "Matías Bustamante", goles: 3, asistencias: 2 }
         ]
     }
 };

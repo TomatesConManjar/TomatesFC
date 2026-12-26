@@ -174,6 +174,76 @@ window.showRivalDetails = function(rivalName) {
 
     const matchesContainer = document.getElementById('rival-matches-container');
     matchesContainer.innerHTML = '';
+
+    // Calcular totales acumulados de los 9 jugadores contra este rival
+    const normName = str => String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const totalsMap = {};
+    if (typeof jugadoresData !== 'undefined') {
+        Object.values(jugadoresData).forEach(j => {
+            totalsMap[normName(j.nombre)] = {
+                nombre: j.nombre,
+                numero: j.numero,
+                partidos: 0,
+                goles: 0,
+                asistencias: 0
+            };
+        });
+    }
+    rivalData.matches.forEach(partido => {
+        (partido.jugadores || []).forEach(j => {
+            const key = normName(j.nombre);
+            if (!totalsMap[key]) {
+                totalsMap[key] = { nombre: j.nombre, numero: null, partidos: 0, goles: 0, asistencias: 0 };
+            }
+            totalsMap[key].partidos += 1;
+            totalsMap[key].goles += Number(j.goles || 0);
+            totalsMap[key].asistencias += Number(j.asistencias || 0);
+        });
+    });
+
+    const playersTotalsList = Object.values(totalsMap).sort((a, b) => {
+        if ((a.partidos > 0) !== (b.partidos > 0)) return b.partidos - a.partidos;
+        const contribDiff = (b.goles + b.asistencias) - (a.goles + a.asistencias);
+        if (contribDiff !== 0) return contribDiff;
+        if (b.goles !== a.goles) return b.goles - a.goles;
+        return b.partidos - a.partidos;
+    });
+
+    const totalsContainer = document.getElementById('rival-players-totals');
+    if (totalsContainer) {
+        totalsContainer.innerHTML = `
+            <div class="bg-white dark:bg-gray-900/90 rounded-2xl p-5 md:p-6 shadow-lg border border-slate-200 dark:border-gray-700/80">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200 dark:border-gray-700/80">
+                    <div>
+                        <h4 class="font-outfit text-lg md:text-xl font-extrabold text-slate-900 dark:text-white tracking-normal flex items-center gap-2">
+                            <i class="fas fa-users text-red-800 dark:text-red-400"></i>
+                            Totales del Plantel vs ${rivalName}
+                        </h4>
+                        <p class="text-xs text-slate-600 dark:text-gray-400">Rendimiento acumulado de los ${playersTotalsList.length} jugadores contra este rival</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    ${playersTotalsList.map(p => {
+                        const inactive = p.partidos === 0;
+                        return `
+                            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border ${inactive ? 'bg-slate-50/70 dark:bg-gray-800/30 border-slate-200/80 dark:border-gray-800 opacity-65' : 'bg-slate-50 dark:bg-gray-800/75 border-slate-200 dark:border-gray-700'}">
+                                <div class="min-w-0">
+                                    <p class="font-bold text-sm text-slate-900 dark:text-white truncate">${p.nombre}</p>
+                                    <p class="text-[11px] font-semibold text-slate-500 dark:text-gray-400">${p.numero ? `#${p.numero} • ` : ''}${p.partidos} ${p.partidos === 1 ? 'partido' : 'partidos'}</p>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0 text-xs font-extrabold">
+                                    <span class="px-2 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-900 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700/60" title="Goles">⚽ ${p.goles}</span>
+                                    <span class="px-2 py-1 rounded-lg bg-blue-100 dark:bg-blue-900/40 text-blue-900 dark:text-blue-300 border border-blue-300 dark:border-blue-700/60" title="Asistencias">🎯 ${p.asistencias}</span>
+                                    <span class="px-2 py-1 rounded-lg bg-slate-200 dark:bg-gray-700 text-slate-800 dark:text-gray-200 border border-slate-300 dark:border-gray-600" title="Partidos Jugados">${p.partidos} PJ</span>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            </div>
+        `;
+    }
+
     rivalData.matches.forEach(partido => {
         const [gf, gc] = partido.resultado.split('-');
         let resultadoClass = 'derrota', resultadoText = 'Derrota';
@@ -197,9 +267,9 @@ window.showRivalDetails = function(rivalName) {
         matchesContainer.innerHTML += `
             <div class="rival-match-card result-border-${resultadoClass}">
                 <div class="rival-match-header">
-                    <div class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 font-medium">
+                    <div class="flex flex-wrap items-center gap-2 text-sm text-gray-700 dark:text-gray-300 font-medium">
                         <i class="fas fa-calendar-alt text-red-700 dark:text-red-400"></i>
-                        <span>${partido.fecha} • ${partido.lugar} • ${partido.hora}</span>
+                        <span>${partido.fecha}${partido.temporada ? ` <span class="ml-1 px-2 py-0.5 rounded-full text-xs font-bold bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-700/50">${partido.temporada}</span>` : ''} • ${partido.lugar} • ${partido.hora}</span>
                     </div>
                 </div>
                 <div class="rival-match-result ${resultadoClass}">${partido.resultado} (${resultadoText})</div>

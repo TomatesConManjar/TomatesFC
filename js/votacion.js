@@ -99,14 +99,19 @@
         };
 
         try {
+            const partido = typeof partidosData !== 'undefined' ? partidosData[partidoId] : null;
+            const totalParticipantes = (partido && Array.isArray(partido.jugadores)) ? partido.jugadores.length : 0;
+
             const res = await callSupabaseRPC('obtener_resumen_partido', {
                 p_partido_id: Number(partidoId),
-                p_voter_key: session ? session.playerKey : null
+                p_voter_key: session ? session.playerKey : null,
+                p_total_participantes: totalParticipantes
             });
 
             matchSummaryCache[key] = {
                 ballotsCount: (res && typeof res.ballots_count === 'number') ? res.ballots_count : 0,
                 alreadyVoted: Boolean(res && res.already_voted),
+                isRevealed: Boolean(res && res.is_revealed),
                 scoresByKey: (res && res.scores) ? res.scores : {},
                 loading: false,
                 error: null
@@ -114,7 +119,7 @@
         } catch (err) {
             console.error('Error cargando resumen de votación:', err);
             matchSummaryCache[key] = {
-                ...(matchSummaryCache[key] || { ballotsCount: 0, alreadyVoted: false, scoresByKey: {} }),
+                ...(matchSummaryCache[key] || { ballotsCount: 0, alreadyVoted: false, isRevealed: false, scoresByKey: {} }),
                 loading: false,
                 error: err.message
             };
@@ -152,18 +157,24 @@
         const cached = matchSummaryCache[String(partidoId)] || {
             ballotsCount: 0,
             alreadyVoted: false,
+            isRevealed: false,
             scoresByKey: {},
             loading: false,
             error: null
         };
         const partido = typeof partidosData !== 'undefined' ? partidosData[partidoId] : null;
         const players = (partido && partido.jugadores) ? partido.jugadores : [];
+        const isRevealed = Boolean(cached.isRevealed);
 
         let topAvg = -1;
         let mvpNames = [];
         const byPlayer = {};
 
         players.forEach(j => {
+            if (!isRevealed) {
+                byPlayer[j.nombre] = { avg: null, count: 0 };
+                return;
+            }
             const pKey = normalizeName(j.nombre);
             const raw = cached.scoresByKey ? cached.scoresByKey[pKey] : null;
             const count = raw ? Number(raw.count || 0) : 0;
@@ -183,11 +194,12 @@
             }
         });
 
-        if (topAvg < 0) mvpNames = [];
+        if (!isRevealed || topAvg < 0) mvpNames = [];
 
         return {
             ballotsCount: cached.ballotsCount || 0,
             alreadyVoted: Boolean(cached.alreadyVoted),
+            isRevealed,
             loading: Boolean(cached.loading),
             error: cached.error || null,
             totalParticipants: players.length,
@@ -210,11 +222,23 @@
         const summary = window.getMatchRatingsSummary(partidoId);
         const info = summary.byPlayer[playerName];
 
-        if (summary.loading && (!info || info.avg === null)) {
+        if (summary.loading && !summary.isRevealed) {
             return `
                 <div class="mt-3 pt-3 border-t border-slate-200 dark:border-gray-700/70 flex items-center justify-between text-xs text-slate-500 dark:text-gray-400">
                     <span>Calificación promedio</span>
                     <span class="italic">Cargando...</span>
+                </div>
+            `;
+        }
+
+        if (!summary.isRevealed) {
+            const msg = summary.ballotsCount === 0
+                ? 'Sin votos aún'
+                : `🔒 Oculta (${summary.ballotsCount}/${summary.totalParticipants} votos)`;
+            return `
+                <div class="mt-3 pt-3 border-t border-slate-200 dark:border-gray-700/70 flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-gray-400">
+                    <span class="font-medium">Calificación</span>
+                    <span class="italic font-semibold text-slate-600 dark:text-gray-300">${msg}</span>
                 </div>
             `;
         }
@@ -293,7 +317,11 @@
 
         const statusBadgeText = summary.loading
             ? 'Sincronizando...'
-            : `${summary.ballotsCount} / ${summary.totalParticipants} jugadores votaron`;
+            : summary.ballotsCount === 0
+                ? `0 / ${summary.totalParticipants} han votado`
+                : summary.isRevealed
+                    ? `Votación completa (${summary.ballotsCount} / ${summary.totalParticipants})`
+                    : `${summary.ballotsCount === 1 ? '1 jugador ha votado' : `${summary.ballotsCount} jugadores han votado`} (${summary.ballotsCount}/${summary.totalParticipants} • notas ocultas hasta que voten todos)`;
 
         let actionHTML = '';
         if (!session) {
@@ -850,6 +878,7 @@
                 matchSummaryCache[String(activeVotingMatchId)] = {
                     ballotsCount: res.resumen.ballots_count || 0,
                     alreadyVoted: Boolean(res.resumen.already_voted),
+                    isRevealed: Boolean(res.resumen.is_revealed),
                     scoresByKey: res.resumen.scores || {},
                     loading: false,
                     error: null

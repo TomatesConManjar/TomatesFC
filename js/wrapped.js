@@ -45,9 +45,12 @@
 
         const rivalCount = {};
         const venueStats = {};
+        const hourStats = {};
         const playerTotals = {};
         const monthStats = {};
         const duoStats = {};
+        let bestSingleGoals = null;
+        let bestSingleAssists = null;
         const MONTHS_ES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 
         matches.forEach(([id, p]) => {
@@ -109,10 +112,44 @@
                 if (gLocal > gVisit) venueStats[p.lugar].v++;
             }
 
+            // Horario cábala
+            if (p.hora) {
+                const horaKey = String(p.hora).trim();
+                if (!hourStats[horaKey]) hourStats[horaKey] = { hora: horaKey, pj: 0, v: 0 };
+                hourStats[horaKey].pj++;
+                if (isWin) hourStats[horaKey].v++;
+            }
+
             // Jugadores
             (p.jugadores || []).forEach(j => {
                 const key = normalizeName(j.nombre);
                 const meta = getPlayerMeta(j.nombre);
+                const g = Number(j.goles || 0);
+                const a = Number(j.asistencias || 0);
+
+                if (!bestSingleGoals || g > bestSingleGoals.goles || (g === bestSingleGoals.goles && a < bestSingleGoals.asistencias)) {
+                    bestSingleGoals = {
+                        nombre: meta.nombre || j.nombre,
+                        foto: meta.foto || null,
+                        goles: g,
+                        asistencias: a,
+                        rival: p.rival,
+                        fecha: p.fecha,
+                        resultado: p.resultado
+                    };
+                }
+                if (!bestSingleAssists || a > bestSingleAssists.asistencias || (a === bestSingleAssists.asistencias && g < bestSingleAssists.goles)) {
+                    bestSingleAssists = {
+                        nombre: meta.nombre || j.nombre,
+                        foto: meta.foto || null,
+                        goles: g,
+                        asistencias: a,
+                        rival: p.rival,
+                        fecha: p.fecha,
+                        resultado: p.resultado
+                    };
+                }
+
                 if (!playerTotals[key]) {
                     playerTotals[key] = {
                         nombre: meta.nombre || j.nombre,
@@ -171,32 +208,27 @@
         const eligiblePool = playersList.filter(pl => pl.pj >= 3);
         const ratePool = eligiblePool.length >= 2 ? eligiblePool : playersList;
 
-        const topScorers = [...playersList].sort((a, b) => b.goles - a.goles || b.asistencias - a.asistencias);
-        const topAssisters = [...playersList].sort((a, b) => b.asistencias - a.asistencias || b.goles - a.goles);
-        const topContributors = [...playersList].sort((a, b) => b.contribuciones - a.contribuciones || b.goles - a.goles);
-        const constanciaTieOrder = ['sebastian sandoval', 'diego manque', 'benjamin garces'];
-        const mostMatches = [...playersList].sort((a, b) => {
-            if (b.pj !== a.pj) return b.pj - a.pj;
-            const idxA = constanciaTieOrder.indexOf(normalizeName(a.nombre));
-            const idxB = constanciaTieOrder.indexOf(normalizeName(b.nombre));
-            if (idxA !== -1 || idxB !== -1) {
-                return (idxA === -1 ? 999 : idxA) - (idxB === -1 ? 999 : idxB);
-            }
-            return b.contribuciones - a.contribuciones;
-        });
-        const topGPP = [...ratePool].sort((a, b) => b.gpp - a.gpp || b.goles - a.goles);
-        const topAPP = [...ratePool].sort((a, b) => b.app - a.app || b.asistencias - a.asistencias);
-        const topWinRate = [...ratePool].sort((a, b) => b.winRate - a.winRate || b.victorias - a.victorias || b.pj - a.pj);
+        const topScorers = [...playersList].sort((a, b) => b.goles - a.goles || a.contribuciones - b.contribuciones);
+        const topAssisters = [...playersList].sort((a, b) => b.asistencias - a.asistencias || a.contribuciones - b.contribuciones);
+        const topContributors = [...playersList].sort((a, b) => b.contribuciones - a.contribuciones || a.pj - b.pj);
+        const mostMatches = [...playersList].sort((a, b) => b.pj - a.pj || a.contribuciones - b.contribuciones);
+        const topGPP = [...ratePool].sort((a, b) => b.gpp - a.gpp || a.contribuciones - b.contribuciones);
+        const topAPP = [...ratePool].sort((a, b) => b.app - a.app || a.contribuciones - b.contribuciones);
+        const topWinRate = [...ratePool].sort((a, b) => b.winRate - a.winRate || a.contribuciones - b.contribuciones);
 
         const topRival = Object.values(rivalCount).sort((a, b) => b.pj - a.pj || b.v - a.v)[0] || null;
         const topVenue = Object.values(venueStats).sort((a, b) => b.pj - a.pj || b.v - a.v)[0] || null;
+        const allHours = Object.values(hourStats);
+        const hourPool = allHours.filter(h => h.pj >= 2);
+        const luckyHour = [...(hourPool.length > 0 ? hourPool : allHours)]
+            .sort((a, b) => (b.v / b.pj) - (a.v / a.pj) || b.v - a.v || b.pj - a.pj)[0] || null;
         const goldenMonth = Object.values(monthStats).sort((a, b) => b.v - a.v || (b.v / b.pj) - (a.v / a.pj) || b.gf - a.gf)[0] || null;
         const topMonths = Object.values(monthStats).sort((a, b) => b.v - a.v || (b.v / b.pj) - (a.v / a.pj) || b.gf - a.gf).slice(0, 3);
         const allDuos = Object.values(duoStats);
-        const topDuo = [...allDuos].sort((a, b) => b.victorias - a.victorias || b.pj - a.pj || b.ga - a.ga)[0] || null;
+        const topDuo = [...allDuos].sort((a, b) => b.victorias - a.victorias || a.ga - b.ga || b.pj - a.pj)[0] || null;
         const duoRatePool = allDuos.filter(d => d.pj >= 5);
         const topDuoWinRate = [...(duoRatePool.length > 0 ? duoRatePool : allDuos)]
-            .sort((a, b) => (b.victorias / b.pj) - (a.victorias / a.pj) || b.victorias - a.victorias || b.pj - a.pj)[0] || null;
+            .sort((a, b) => (b.victorias / b.pj) - (a.victorias / a.pj) || a.ga - b.ga || b.victorias - a.victorias)[0] || null;
 
         return {
             year,
@@ -221,6 +253,9 @@
             topWinRate,
             topRival,
             topVenue,
+            luckyHour,
+            bestSingleGoals,
+            bestSingleAssists,
             goldenMonth,
             topMonths,
             topDuo,
@@ -243,6 +278,9 @@
         const runnerMonths = (stats.topMonths || []).slice(1, 3);
         const topDuo = stats.topDuo;
         const topDuoWinRate = stats.topDuoWinRate;
+        const luckyHour = stats.luckyHour;
+        const bestSingleGoals = stats.bestSingleGoals;
+        const bestSingleAssists = stats.bestSingleAssists;
         const rivalEscudo = stats.topRival && typeof getEscudoRival === 'function'
             ? getEscudoRival(stats.topRival.rival)
             : 'images/escudo_default.png';
@@ -366,7 +404,46 @@
                 `
             },
 
-            // SLIDE 4: El Pichichi
+            // SLIDE 4: La Noche Mágica (Récord en 1 partido)
+            {
+                bg: 'wrapped-bg-crimson',
+                html: `
+                    <div class="flex flex-col items-center justify-center text-center h-full px-4">
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-300 mb-2">Récord en 1 Partido</span>
+                        <h3 class="font-bebas text-4xl sm:text-5xl text-white tracking-wide mb-5">
+                            LA NOCHE MÁGICA ${stats.year}
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-lg">
+                            ${bestSingleGoals ? `
+                                <div class="wrapped-glass-box p-4 flex flex-col items-center border-amber-400/40">
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 mb-2.5">⚽ Más Goles en 1 Partido</span>
+                                    <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-amber-400 mb-2.5 bg-gray-800">
+                                        ${bestSingleGoals.foto ? `<img src="${bestSingleGoals.foto}" alt="${bestSingleGoals.nombre}" class="w-full h-full object-cover">` : ''}
+                                    </div>
+                                    <div class="font-bold text-white text-base">${bestSingleGoals.nombre}</div>
+                                    <div class="font-bebas text-3xl text-amber-300 mt-1">${bestSingleGoals.goles} Goles</div>
+                                    <div class="text-[11px] text-red-100 mt-1">vs ${bestSingleGoals.rival} (${bestSingleGoals.resultado})</div>
+                                    <div class="text-[10px] text-red-200/80">${bestSingleGoals.fecha}</div>
+                                </div>
+                            ` : ''}
+                            ${bestSingleAssists ? `
+                                <div class="wrapped-glass-box p-4 flex flex-col items-center border-blue-400/40">
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-300 mb-2.5">🎯 Más Asist. en 1 Partido</span>
+                                    <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-blue-400 mb-2.5 bg-gray-800">
+                                        ${bestSingleAssists.foto ? `<img src="${bestSingleAssists.foto}" alt="${bestSingleAssists.nombre}" class="w-full h-full object-cover">` : ''}
+                                    </div>
+                                    <div class="font-bold text-white text-base">${bestSingleAssists.nombre}</div>
+                                    <div class="font-bebas text-3xl text-blue-300 mt-1">${bestSingleAssists.asistencias} Asist.</div>
+                                    <div class="text-[11px] text-red-100 mt-1">vs ${bestSingleAssists.rival} (${bestSingleAssists.resultado})</div>
+                                    <div class="text-[10px] text-red-200/80">${bestSingleAssists.fecha}</div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `
+            },
+
+            // SLIDE 5: El Pichichi
             {
                 bg: 'wrapped-bg-crimson',
                 html: `
@@ -598,35 +675,47 @@
                 `
             },
 
-            // SLIDE 10: Rival Clásico y Nuestra Casa
+            // SLIDE 11: Rival Clásico, Nuestra Casa y Horario Cábala
             {
                 bg: 'wrapped-bg-crimson',
                 html: `
                     <div class="flex flex-col items-center justify-center text-center h-full px-4">
                         <span class="text-xs font-extrabold uppercase tracking-widest text-amber-300 mb-2">Curiosidades ${stats.year}</span>
-                        <h3 class="font-bebas text-4xl sm:text-5xl text-white tracking-wide mb-6">
-                            RIVAL CLÁSICO & NUESTRA CASA
+                        <h3 class="font-bebas text-4xl sm:text-5xl text-white tracking-wide mb-5">
+                            RIVAL, CANCHA Y CÁBALA
                         </h3>
-                        <div class="w-full max-w-md space-y-4 text-left">
+                        <div class="w-full max-w-md space-y-3 text-left">
                             ${stats.topRival ? `
-                                <div class="wrapped-glass-box p-5 flex items-center gap-4">
-                                    <img src="${rivalEscudo}" alt="${stats.topRival.rival}" class="w-16 h-16 object-contain shrink-0">
+                                <div class="wrapped-glass-box p-4 flex items-center gap-4">
+                                    <img src="${rivalEscudo}" alt="${stats.topRival.rival}" class="w-14 h-14 object-contain shrink-0">
                                     <div>
                                         <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Rival más enfrentado</span>
-                                        <div class="font-bold text-xl text-white">${stats.topRival.rival}</div>
+                                        <div class="font-bold text-lg text-white">${stats.topRival.rival}</div>
                                         <div class="text-xs text-red-100 mt-0.5">${stats.topRival.pj} partidos (${stats.topRival.v}V · ${stats.topRival.e}E · ${stats.topRival.d}D)</div>
                                     </div>
                                 </div>
                             ` : ''}
                             ${stats.topVenue ? `
-                                <div class="wrapped-glass-box p-5 flex items-center gap-4">
-                                    <div class="w-16 h-16 rounded-xl bg-white/10 flex items-center justify-center text-2xl text-emerald-300 shrink-0">
+                                <div class="wrapped-glass-box p-4 flex items-center gap-4">
+                                    <div class="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center text-2xl text-emerald-300 shrink-0">
                                         <i class="fas fa-map-marked-alt"></i>
                                     </div>
                                     <div>
                                         <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Nuestra casa en ${stats.year}</span>
-                                        <div class="font-bold text-xl text-white">${stats.topVenue.lugar}</div>
+                                        <div class="font-bold text-lg text-white">${stats.topVenue.lugar}</div>
                                         <div class="text-xs text-red-100 mt-0.5">${stats.topVenue.pj} partidos jugados ahí (${stats.topVenue.v} victorias)</div>
+                                    </div>
+                                </div>
+                            ` : ''}
+                            ${luckyHour ? `
+                                <div class="wrapped-glass-box p-4 flex items-center gap-4">
+                                    <div class="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center text-2xl text-amber-300 shrink-0">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Horario cábala</span>
+                                        <div class="font-bold text-lg text-white">${luckyHour.hora}</div>
+                                        <div class="text-xs text-red-100 mt-0.5">${Math.round((luckyHour.v / luckyHour.pj) * 100)}% de victorias (${luckyHour.v}V en ${luckyHour.pj} partidos)</div>
                                     </div>
                                 </div>
                             ` : ''}

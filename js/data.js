@@ -1085,7 +1085,7 @@ const partidosData = {
             { nombre: "Francisco Lizama", goles: 0, asistencias: 0 },
             { nombre: "Benjamín Garcés", goles: 2, asistencias: 3 },
             { nombre: "Diego Manque", goles: 5, asistencias: 1 },
-            { nombre: "Sebastián Sandoval", goles: 4, asistencias: 2 }
+            { nombre: "Sebastián Sandoval", goles: 4, asistencias: 2 },
         ]
     },
     67: {

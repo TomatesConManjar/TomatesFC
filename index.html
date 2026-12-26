@@ -282,21 +282,27 @@
                 </div>
             </div>
             <div class="mt-16">
-                <div class="grid md:grid-cols-3 gap-8">
-                    <div class="bg-gray-50 p-6 rounded-lg text-center border-2 border-yellow-300">
-                        <div class="text-blue-900 text-4xl mb-4">🏆</div>
-                        <h3 class="text-xl font-semibold mb-2" id="stat-partidos-titulo"></h3>
-                        <p class="text-gray-600" id="stat-partidos-desc"></p>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="stat-card bg-white dark:bg-gray-800/80 p-6 rounded-2xl text-center border border-slate-200 dark:border-gray-700/80 shadow-md">
+                        <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-red-800/10 dark:bg-red-500/15 border border-red-800/20 dark:border-red-400/30 flex items-center justify-center text-red-800 dark:text-red-400 text-xl">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 text-slate-900 dark:text-white" id="stat-partidos-titulo"></h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed" id="stat-partidos-desc"></p>
                     </div>
-                    <div class="bg-gray-50 p-6 rounded-lg text-center border-2 border-yellow-300">
-                        <div class="text-blue-900 text-4xl mb-4">👥</div>
-                        <h3 class="text-xl font-semibold mb-2" id="stat-jugadores-titulo"></h3>
-                        <p class="text-gray-600" id="stat-jugadores-desc"></p>
+                    <div class="stat-card bg-white dark:bg-gray-800/80 p-6 rounded-2xl text-center border border-slate-200 dark:border-gray-700/80 shadow-md">
+                        <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-amber-500/10 dark:bg-amber-500/15 border border-amber-500/25 dark:border-amber-400/30 flex items-center justify-center text-amber-700 dark:text-amber-400 text-xl">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 text-slate-900 dark:text-white" id="stat-jugadores-titulo"></h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed" id="stat-jugadores-desc"></p>
                     </div>
-                    <div class="bg-gray-50 p-6 rounded-lg text-center border-2 border-yellow-300">
-                        <div class="text-blue-900 text-4xl mb-4">⚽</div>
-                        <h3 class="text-xl font-semibold mb-2" id="stat-goles-titulo"></h3>
-                        <p class="text-gray-600" id="stat-goles-desc"></p>
+                    <div class="stat-card bg-white dark:bg-gray-800/80 p-6 rounded-2xl text-center border border-slate-200 dark:border-gray-700/80 shadow-md">
+                        <div class="w-12 h-12 mx-auto mb-4 rounded-xl bg-red-800/10 dark:bg-red-500/15 border border-red-800/20 dark:border-red-400/30 flex items-center justify-center text-red-800 dark:text-red-400 text-xl">
+                            <i class="fas fa-futbol"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 text-slate-900 dark:text-white" id="stat-goles-titulo"></h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed" id="stat-goles-desc"></p>
                     </div>
                 </div>
             </div>
@@ -800,14 +806,9 @@
                         Equipo de fútbol 7 fundado en 2017 en Temuco. Pasión, garra y corazón en cada partido.
                     </p>
                     <div class="flex space-x-4">
-                        <a href="https://www.instagram.com/tomates._fc._?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="text-gray-400 hover:text-yellow-400 transition">
-                            <i class="fab fa-instagram text-2xl"></i>
-                        </a>
-                        <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
-                            <i class="fab fa-facebook text-2xl"></i>
-                        </a>
-                        <a href="#" class="text-gray-400 hover:text-yellow-400 transition">
-                            <i class="fab fa-twitter text-2xl"></i>
+                        <a href="https://www.instagram.com/tomates._fc._?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-gray-300 hover:text-yellow-400 transition text-sm font-medium">
+                            <i class="fab fa-instagram text-xl"></i>
+                            <span>@tomates._fc._</span>
                         </a>
                     </div>
                 </div>
@@ -834,37 +835,30 @@
                         <li><span class="font-semibold">Goles anotados:</span> <span id="footer-goles"></span></li>
                     </ul>
                 </div>
-                <!-- Contacto -->
+                <!-- Club -->
                 <div>
-                    <h4 class="text-lg font-semibold mb-4 text-red-400">Contacto</h4>
-                    <ul class="space-y-2 text-gray-300">
+                    <h4 class="text-lg font-semibold mb-4 text-red-400">Club</h4>
+                    <ul class="space-y-2.5 text-gray-300 text-sm">
                         <li class="flex items-center">
-                            <i class="fas fa-map-marker-alt mr-2 text-red-400"></i>
+                            <i class="fas fa-map-marker-alt mr-2.5 text-red-400 w-4 text-center"></i>
                             Temuco, Chile
                         </li>
                         <li class="flex items-center">
-                            <i class="fas fa-phone mr-2 text-red-400"></i>
-                            +56 9 XXXX XXXX
+                            <i class="fas fa-futbol mr-2.5 text-red-400 w-4 text-center"></i>
+                            Fútbol 7 Amateur
                         </li>
                         <li class="flex items-center">
-                            <i class="fas fa-envelope mr-2 text-red-400"></i>
-                            contacto@tomatesfc.cl
+                            <i class="fas fa-calendar-check mr-2.5 text-red-400 w-4 text-center"></i>
+                            Fundado en 2017
                         </li>
                     </ul>
                 </div>
             </div>
             <!-- Línea divisoria y copyright -->
-            <div class="border-t border-gray-700 mt-8 pt-8">
-                <div class="flex flex-col md:flex-row justify-between items-center">
-                    <p class="text-gray-400 text-sm">
-                        © <span id="footer-year"></span>
-                    </p>
-                    <div class="flex space-x-6 mt-4 md:mt-0">
-                        <a href="#" class="text-gray-400 hover:text-white text-sm transition">Política de Privacidad</a>
-                        <a href="#" class="text-gray-400 hover:text-white text-sm transition">Términos de Uso</a>
-                        <a href="#" class="text-gray-400 hover:text-white text-sm transition">Código de Conducta</a>
-                    </div>
-                </div>
+            <div class="border-t border-gray-800 mt-8 pt-6 text-center">
+                <p class="text-gray-400 text-sm">
+                    © <span id="footer-year"></span> Tomates FC — Temuco, Chile
+                </p>
             </div>
         </div>
     </footer>

@@ -177,7 +177,7 @@ window.showPlayerDetails = function(playerId) {
                             <h4 class="font-bold text-lg text-gray-800">vs ${partido.rival}</h4>
                             <span class="px-3 py-1 text-xs font-semibold rounded-full ${bgColor.replace('-100', '-200')}">${textoResultado}</span>
                         </div>
-                        <p class="text-gray-600 text-sm">${partido.fecha} • Resultado: ${resultado || 'N/A'}</p>
+                        <p class="text-gray-600 text-sm">${partido.fecha}${partidoData && partidoData.temporada ? ` ${partidoData.temporada}` : ''} • Resultado: ${resultado || 'N/A'}</p>
                     </div>
                     <div class="flex space-x-6 text-center">
                         <div>

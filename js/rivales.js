@@ -269,7 +269,7 @@ window.showRivalDetails = function(rivalName) {
                 <div class="rival-match-header">
                     <div class="flex flex-wrap items-center gap-2 text-sm text-gray-700 dark:text-gray-300 font-medium">
                         <i class="fas fa-calendar-alt text-red-700 dark:text-red-400"></i>
-                        <span>${partido.fecha}${partido.temporada ? ` <span class="ml-1 px-2 py-0.5 rounded-full text-xs font-bold bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-700/50">${partido.temporada}</span>` : ''} • ${partido.lugar} • ${partido.hora}</span>
+                        <span>${partido.fecha}${partido.temporada ? ` ${partido.temporada}` : ''} • ${partido.lugar} • ${partido.hora}</span>
                     </div>
                 </div>
                 <div class="rival-match-result ${resultadoClass}">${partido.resultado} (${resultadoText})</div>

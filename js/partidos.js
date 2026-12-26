@@ -133,7 +133,7 @@ function renderMatches(filter = 'todos') {
         container.innerHTML += `
             <div class="match-card p-6 hover:shadow-lg transition flex flex-col justify-between h-full" data-result="${resultado}">
                 <div class="flex justify-end items-center mb-4">
-                    <p class="text-gray-600">${partido.fecha}</p>
+                    <p class="text-gray-600">${partido.fecha}${partido.temporada ? ` ${partido.temporada}` : ''}</p>
                 </div>
                 <div class="flex items-center justify-between my-4">
                     <div class="text-center">
@@ -257,7 +257,7 @@ window.showMatchDetails = function(partidoId) {
                         </div>
                         <div class="versus-summary-pill mt-3">
                             <span class="flex items-center gap-1.5 text-gray-200">
-                                <i class="fas fa-calendar-alt text-red-400"></i> ${partido.fecha}
+                                <i class="fas fa-calendar-alt text-red-400"></i> ${partido.fecha}${partido.temporada ? ` ${partido.temporada}` : ''}
                             </span>
                             <span>•</span>
                             <span class="flex items-center gap-1.5 text-gray-200">

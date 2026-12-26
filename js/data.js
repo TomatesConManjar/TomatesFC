@@ -1,4 +1,4 @@
-// ============================================================
+﻿// ============================================================
 // DATA - Datos de partidos y jugadores de Tomates FC
 // ============================================================
 
@@ -10,7 +10,6 @@ const partidosData = {
         rival: "Vaqueros",
         resultado: "22-10",
         lugar: "Cancha Los Pablos",
-        tipo: "Amistoso",
         hora: "12:00 hrs",
         jugadores: [
             { nombre: "Leandro Zavala", goles: 0, asistencias: 1 },
@@ -25,7 +24,6 @@ const partidosData = {
         rival: "Vaqueros",
         resultado: "19-15",
         lugar: "Cancha Los Pablos",
-        tipo: "Amistoso",
         hora: "11:00 hrs",
         jugadores: [
             { nombre: "Leandro Zavala", goles: 1, asistencias: 0 },
@@ -41,7 +39,6 @@ const partidosData = {
         rival: "Manchester ICI",
         resultado: "4-15",
         lugar: "Canchas UFRO",
-        tipo: "Amistoso",
         hora: "13:00 hrs",
         jugadores: [
             { nombre: "Leandro Zavala", goles: 1, asistencias: 0 },
@@ -57,7 +54,6 @@ const partidosData = {
         rival: "Vaqueros",
         resultado: "5-15",
         lugar: "Cancha Los Pablos",
-        tipo: "Amistoso",
         hora: "12:00 hrs",
         jugadores: [
             { nombre: "Francisco Lizama", goles: 1, asistencias: 0 },
@@ -74,7 +70,6 @@ const partidosData = {
         rival: "Real Justicia",
         resultado: "10-8",
         lugar: "Canchas Holandesa",
-        tipo: "Amistoso",
         hora: "14:00 hrs",
         jugadores: [
             { nombre: "Francisco Lizama", goles: 0, asistencias: 0 },
@@ -90,7 +85,6 @@ const partidosData = {
         rival: "Microdosis",
         resultado: "2-15",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "14:00 hrs",
         jugadores: [
             { nombre: "Francisco Lizama", goles: 0, asistencias: 0 },
@@ -107,7 +101,6 @@ const partidosData = {
         rival: "Real Justicia",
         resultado: "10-7",
         lugar: "Canchas Holandesa",
-        tipo: "Amistoso",
         hora: "14:00 hrs",
         jugadores: [
             { nombre: "Francisco Lizama", goles: 0, asistencias: 0 },
@@ -123,7 +116,6 @@ const partidosData = {
         rival: "Resistencia IC",
         resultado: "5-5",
         lugar: "Canchas UFRO",
-        tipo: "Amistoso",
         hora: "12:00 hrs",
         jugadores: [
             { nombre: "Francisco Lizama", goles: 0, asistencias: 0 },
@@ -138,7 +130,6 @@ const partidosData = {
         rival: "Vaqueros",
         resultado: "13-14",
         lugar: "Cancha Los Pablos",
-        tipo: "Amistoso",
         hora: "15:00 hrs",
         jugadores: [
             { nombre: "Benjamín Garcés", goles: 2, asistencias: 2 },
@@ -155,7 +146,6 @@ const partidosData = {
         rival: "Real Justicia",
         resultado: "6-7",
         lugar: "Canchas UFRO",
-        tipo: "Amistoso",
         hora: "12:00 hrs",
         jugadores: [
             { nombre: "Benjamín Garcés", goles: 2, asistencias: 1 },
@@ -170,7 +160,6 @@ const partidosData = {
         rival: "Vaqueros",
         resultado: "10-14",
         lugar: "Cancha Los Pablos",
-        tipo: "Amistoso",
         hora: "17:00 hrs",
         jugadores: [
             { nombre: "Benjamín Garcés", goles: 2, asistencias: 1 },
@@ -186,7 +175,6 @@ const partidosData = {
         rival: "Equipo Pablismo",
         resultado: "5-5",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "14:00 hrs",
         jugadores: [
             { nombre: "Benjamín Garcés", goles: 0, asistencias: 1 },
@@ -202,7 +190,6 @@ const partidosData = {
         rival: "Equipo Maradona",
         resultado: "13-5",
         lugar: "Canchas UFRO",
-        tipo: "Amistoso",
         hora: "19:00 hrs",
         jugadores: [
             { nombre: "Leandro Zavala", goles: 0, asistencias: 1 },
@@ -218,7 +205,6 @@ const partidosData = {
         rival: "Equipo David",
         resultado: "5-8",
         lugar: "Canchas Holandesa",
-        tipo: "Amistoso",
         hora: "17:00 hrs",
         jugadores: [
             { nombre: "Leandro Zavala", goles: 1, asistencias: 0 },
@@ -234,7 +220,6 @@ const partidosData = {
         rival: "Medicina FC",
         resultado: "9-5",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "15:00 hrs",
         jugadores: [
             { nombre: "Leandro Zavala", goles: 1, asistencias: 3 },
@@ -250,7 +235,6 @@ const partidosData = {
         rival: "Pirula",
         resultado: "12-4",
         lugar: "Canchas Sportwash",
-        tipo: "Amistoso",
         hora: "19:00 hrs",
         jugadores: [
             { nombre: "Leandro Zavala", goles: 0, asistencias: 0 },
@@ -267,7 +251,6 @@ const partidosData = {
         rival: "Equipo Maradona",
         resultado: "7-11",
         lugar: "Canchas UFRO",
-        tipo: "Amistoso",
         hora: "17:00 hrs",
         jugadores: [
             { nombre: "Francisco Lizama", goles: 0, asistencias: 0 },
@@ -285,7 +268,6 @@ const partidosData = {
         rival: "Medicina FC",
         resultado: "11-5",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "15:00 hrs",
         jugadores: [
             { nombre: "Leandro Zavala", goles: 0, asistencias: 0 },
@@ -302,7 +284,6 @@ const partidosData = {
         rival: "Conoco Grande",
         resultado: "20-22",
         lugar: "Cancha Conoco Grande",
-        tipo: "Amistoso",
         hora: "16:00 hrs",
         jugadores: [
             { nombre: "Leandro Zavala", goles: 1, asistencias: 4 },
@@ -318,7 +299,6 @@ const partidosData = {
         rival: "Equipo Maradona",
         resultado: "11-13",
         lugar: "Canchas Sportwash",
-        tipo: "Amistoso",
         hora: "19:00 hrs",
         jugadores: [
             { nombre: "Francisco Lizama", goles: 0, asistencias: 0 },
@@ -336,7 +316,6 @@ const partidosData = {
         rival: "Pirula",
         resultado: "5-5",
         lugar: "Canchas Sport One",
-        tipo: "Amistoso",
         hora: "17:00 hrs",
         jugadores: [
             { nombre: "Benjamín Garcés", goles: 1, asistencias: 1 },
@@ -352,7 +331,6 @@ const partidosData = {
         rival: "Equipo Geobani",
         resultado: "5-13",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "15:00 hrs",
         jugadores: [
             { nombre: "Francisco Lizama", goles: 0, asistencias: 0 },
@@ -369,7 +347,6 @@ const partidosData = {
         rival: "Pirula",
         resultado: "6-10",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "14:00 hrs",
         jugadores: [
             { nombre: "Francisco Lizama", goles: 0, asistencias: 1 },
@@ -384,7 +361,6 @@ const partidosData = {
         rival: "Pirula",
         resultado: "15-12",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "17:00 hrs",
         jugadores: [
             { nombre: "Benjamín Garcés", goles: 0, asistencias: 2 },
@@ -399,7 +375,6 @@ const partidosData = {
         rival: "Real Justicia",
         resultado: "7-12",
         lugar: "Canchas Holandesa",
-        tipo: "Amistoso",
         hora: "17:00 hrs",
         jugadores: [
             { nombre: "Benjamín Garcés", goles: 1, asistencias: 1 },
@@ -415,7 +390,6 @@ const partidosData = {
         rival: "Pirula",
         resultado: "11-10",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "12:00 hrs",
         jugadores: [
             { nombre: "Francisco Lizama", goles: 0, asistencias: 1 },
@@ -431,7 +405,6 @@ const partidosData = {
         rival: "Equipo Pablismo",
         resultado: "5-18",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "17:00 hrs",
         jugadores: [
             { nombre: "Francisco Lizama", goles: 0, asistencias: 0 },
@@ -448,7 +421,6 @@ const partidosData = {
         rival: "Vaqueros",
         resultado: "8-11",
         lugar: "Canchas M11",
-        tipo: "Amistoso",
         hora: "19:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
@@ -465,7 +437,6 @@ const partidosData = {
         rival: "Medicina FC",
         resultado: "3-7",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "12:00 hrs",
         jugadores: [
             { nombre: "Matías Paredes", goles: 1, asistencias: 0 },
@@ -480,7 +451,6 @@ const partidosData = {
         rival: "Equipo Pablismo",
         resultado: "7-7",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "17:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
@@ -497,7 +467,6 @@ const partidosData = {
         rival: "Pirula",
         resultado: "10-9",
         lugar: "Canchas Holandesa",
-        tipo: "Amistoso",
         hora: "17:00 hrs",
         jugadores: [
             { nombre: "Francisco Lizama", goles: 0, asistencias: 0 },
@@ -514,7 +483,6 @@ const partidosData = {
         rival: "Medicina FC",
         resultado: "6-8",
         lugar: "Canchas Holandesa",
-        tipo: "Amistoso",
         hora: "17:00 hrs",
         jugadores: [
             { nombre: "Leandro Zavala", goles: 1, asistencias: 0 },
@@ -529,7 +497,6 @@ const partidosData = {
         rival: "Pirula",
         resultado: "4-10",
         lugar: "Canchas UFRO",
-        tipo: "Amistoso",
         hora: "18:00 hrs",
         jugadores: [
             { nombre: "Leandro Zavala", goles: 0, asistencias: 2 },
@@ -546,7 +513,6 @@ const partidosData = {
         rival: "Pirula",
         resultado: "6-6",
         lugar: "Canchas UFRO",
-        tipo: "Amistoso",
         hora: "18:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
@@ -564,7 +530,6 @@ const partidosData = {
         rival: "Pirula",
         resultado: "12-11",
         lugar: "Canchas UFRO",
-        tipo: "Amistoso",
         hora: "17:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
@@ -582,7 +547,6 @@ const partidosData = {
         rival: "Medicina FC",
         resultado: "14-5",
         lugar: "Canchas UFRO",
-        tipo: "Amistoso",
         hora: "18:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
@@ -599,7 +563,6 @@ const partidosData = {
         rival: "Equipo Galleta",
         resultado: "10-10",
         lugar: "Canchas Holandesa",
-        tipo: "Amistoso",
         hora: "14:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
@@ -615,7 +578,6 @@ const partidosData = {
         rival: "Interdiktos",
         resultado: "2-10",
         lugar: "Canchas UFRO",
-        tipo: "Amistoso",
         hora: "18:00 hrs",
         jugadores: [
             { nombre: "Leandro Zavala", goles: 0, asistencias: 1 },
@@ -631,7 +593,6 @@ const partidosData = {
         rival: "Medicina FC",
         resultado: "4-6",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "11:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
@@ -647,7 +608,6 @@ const partidosData = {
         rival: "Interdiktos",
         resultado: "4-6",
         lugar: "Canchas UFRO",
-        tipo: "Amistoso",
         hora: "18:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 1 },
@@ -663,7 +623,6 @@ const partidosData = {
         rival: "Real Madrici",
         resultado: "7-9",
         lugar: "Canchas UFRO",
-        tipo: "Amistoso",
         hora: "12:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
@@ -680,7 +639,6 @@ const partidosData = {
         rival: "Rupu FC",
         resultado: "8-5",
         lugar: "Canchas UFRO",
-        tipo: "Amistoso",
         hora: "12:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
@@ -697,7 +655,6 @@ const partidosData = {
         rival: "Equipo Pablismo",
         resultado: "12-8",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "17:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 2 },
@@ -714,7 +671,6 @@ const partidosData = {
         rival: "Equipo Pablismo",
         resultado: "2-8",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "17:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
@@ -732,7 +688,6 @@ const partidosData = {
         rival: "Medicina FC",
         resultado: "4-4",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "17:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
@@ -750,7 +705,6 @@ const partidosData = {
         rival: "Vaqueros",
         resultado: "4-11",
         lugar: "Canchas Holandesa",
-        tipo: "Amistoso",
         hora: "17:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
@@ -767,7 +721,6 @@ const partidosData = {
         rival: "Vaqueros",
         resultado: "6-10",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "12:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 2, asistencias: 0 },
@@ -784,7 +737,6 @@ const partidosData = {
         rival: "Real Nutrid",
         resultado: "8-6",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "15:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 1 },
@@ -801,7 +753,6 @@ const partidosData = {
         rival: "Real Nutrid",
         resultado: "7-8",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "16:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
@@ -818,7 +769,6 @@ const partidosData = {
         rival: "Pirula",
         resultado: "14-7",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "12:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
@@ -835,7 +785,6 @@ const partidosData = {
         rival: "Equipo Maradona",
         resultado: "10-8",
         lugar: "Canchas UFRO",
-        tipo: "Amistoso",
         hora: "19:00 hrs",
         jugadores: [
             { nombre: "Leandro Zavala", goles: 0, asistencias: 0 },
@@ -851,7 +800,6 @@ const partidosData = {
         rival: "Equipo Pablismo",
         resultado: "2-7",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "19:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
@@ -868,7 +816,6 @@ const partidosData = {
         rival: "Equipo Luck",
         resultado: "12-13",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "16:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 1, asistencias: 0 },
@@ -885,7 +832,6 @@ const partidosData = {
         rival: "Pirula",
         resultado: "11-9",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "12:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
@@ -901,7 +847,6 @@ const partidosData = {
         rival: "Pirula",
         resultado: "14-4",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "12:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
@@ -917,7 +862,6 @@ const partidosData = {
         rival: "Pirula",
         resultado: "10-8",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "12:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 1, asistencias: 1 },
@@ -934,7 +878,6 @@ const partidosData = {
         rival: "Equipo Luck",
         resultado: "8-7",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "16:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 1, asistencias: 1 },
@@ -949,7 +892,6 @@ const partidosData = {
         rival: "Pirula",
         resultado: "13-11",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "12:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 1, asistencias: 1 },
@@ -965,7 +907,6 @@ const partidosData = {
         rival: "Pirula",
         resultado: "6-1",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "12:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 1, asistencias: 0 },
@@ -983,7 +924,6 @@ const partidosData = {
         rival: "Equipo Pablismo",
         resultado: "14-13",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "17:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 1, asistencias: 0 },
@@ -999,7 +939,6 @@ const partidosData = {
         rival: "Medicina FC",
         resultado: "16-2",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "13:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 4, asistencias: 1 },
@@ -1014,7 +953,6 @@ const partidosData = {
         rival: "Real Nutrid",
         resultado: "11-11",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "15:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
@@ -1030,7 +968,6 @@ const partidosData = {
         rival: "Pirula",
         resultado: "5-7",
         lugar: "Canchas UFRO",
-        tipo: "Amistoso",
         hora: "16:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 1 },
@@ -1047,7 +984,6 @@ const partidosData = {
         rival: "Equipo Pablismo",
         resultado: "4-4",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "17:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
@@ -1062,7 +998,6 @@ const partidosData = {
         rival: "Equipo Pablismo",
         resultado: "12-8",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "16:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },
@@ -1079,7 +1014,6 @@ const partidosData = {
         rival: "Vaqueros",
         resultado: "11-10",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "13:00 hrs",
         jugadores: [
             { nombre: "Francisco Lizama", goles: 0, asistencias: 0 },
@@ -1094,7 +1028,6 @@ const partidosData = {
         rival: "Vaqueros",
         resultado: "15-11",
         lugar: "Canchas Santa Laura",
-        tipo: "Amistoso",
         hora: "13:00 hrs",
         jugadores: [
             { nombre: "Agustín Vilhelm", goles: 0, asistencias: 0 },

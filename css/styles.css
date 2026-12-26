@@ -2613,3 +2613,52 @@ html {
     transform: scale(1.06);
     box-shadow: 0 4px 12px rgba(153, 27, 27, 0.35);
 }
+
+/* ============================================================
+   TOMATES WRAPPED 2026 (Stories Interactivas)
+   ============================================================ */
+.hero-btn-wrapped {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+    color: #1a0a00;
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 14px 26px;
+    border-radius: 50px;
+    border: 1px solid rgba(254, 243, 199, 0.5);
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(217, 119, 6, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-btn-wrapped:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(245, 158, 11, 0.5);
+}
+
+.wrapped-bg-crimson {
+    background: radial-gradient(circle at 20% 15%, rgba(220, 38, 38, 0.55), transparent 55%),
+                linear-gradient(160deg, #1a0406 0%, #7f1d1d 55%, #0f172a 100%);
+}
+
+.wrapped-bg-dark {
+    background: radial-gradient(circle at 80% 20%, rgba(185, 28, 28, 0.4), transparent 50%),
+                linear-gradient(160deg, #0b0f17 0%, #111827 60%, #1e1b4b 100%);
+}
+
+.wrapped-bg-gold {
+    background: radial-gradient(circle at 50% 15%, rgba(217, 119, 6, 0.45), transparent 55%),
+                linear-gradient(160deg, #1c1003 0%, #78350f 45%, #0f172a 100%);
+}
+
+.wrapped-glass-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    padding: 12px;
+    backdrop-filter: blur(10px);
+}
